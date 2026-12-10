@@ -201,6 +201,17 @@ passes). Skipped `663027d9d9` (#67685, Inkling 2 Small on ROCm): different
 model + different vendor, large shared-test footprint; arrives at the real
 rebase.
 
+**Backported 2026-12-10**: `f07ca0633` (#71920, 2-3% E2E perf via
+head-tail block distribution + tanh approx in the blend RMSNorm kernel),
+`d906bfd6e` (#69353, NumPy/tensor images in the Inkling 2 processor),
+`a234281b5` (#73186, direct weight reloads; one real conflict in
+`nvidia/model.py` - upstream dropped the missing-tensors check, we kept
+our FP8 conversion block and noted that a partial reload now leaves
+converted FP8 copies stale until `apply_fp8_dense` re-runs; its amd/ files
+were dropped to stay consistent with the skipped ROCm-Small commit).
+Skipped: `6329e83d4` (CI ty fix), `ea1e6f65f` (general draft temperature
+scaling), `4255fc93b` (ROCm DSv4.1 EPLB) - all arrive at the real rebase.
+
 These four are backports, not a rebase: the merge-base stays `3146a9df4`,
 no `.github/workflows` content enters the branch, and the eventual rebase
 will skip them as already-applied.
